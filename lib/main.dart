@@ -5,6 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+typedef StringMap = Map<String, String>;
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(
@@ -308,7 +310,7 @@ class _HookAnalyzerScreenState extends State<HookAnalyzerScreen> {
   int _score = 86;
   String _weakness =
       'Opening line starts slow; add immediate curiosity in the first 2 seconds.';
-  List> _generatedHooks = [
+  List<StringMap> _generatedHooks = [
     {
       'tag': 'SUSPENSE',
       'text':
@@ -426,11 +428,12 @@ Respond ONLY in valid JSON with this exact schema:
         final rawText =
             data['candidates'][0]['content']['parts'][0]['text'] as String;
         final parsed = jsonDecode(rawText);
+        final List rawList = parsed['hooks'] as List;
         setState(() {
           _score = (parsed['score'] ?? 85) as int;
           _weakness = parsed['weakness'] ?? 'Hook analyzed successfully.';
-          _generatedHooks = (parsed['hooks'] as List)
-              .map((e) => {
+          _generatedHooks = rawList
+              .map<StringMap>((e) => {
                     'tag': (e['tag'] ?? 'VIRAL').toString(),
                     'text': (e['text'] ?? '').toString(),
                   })
@@ -666,7 +669,7 @@ Respond ONLY in valid JSON with this exact schema:
     );
   }
 
-  Widget _buildHookTile(Map<String, String> hook) {
+  Widget _buildHookTile(StringMap hook) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -760,7 +763,7 @@ class _TrendsStudioScreenState extends State<TrendsStudioScreen> {
     'Motivation',
   ];
 
-  final List> _trendPacks = [
+  final List<StringMap> _trendPacks = [
     {
       'cat': 'Village Drama',
       'title': 'Aakhri Khat aur Purana Sandook',
@@ -830,7 +833,7 @@ class _TrendsStudioScreenState extends State<TrendsStudioScreen> {
     );
   }
 
-  Widget _buildTrendCard(Map<String, String> pack) {
+  Widget _buildTrendCard(StringMap pack) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
@@ -994,9 +997,9 @@ class _SplitScreenStudioTabState extends State<SplitScreenStudioTab> {
                         'Phase 2 FFmpeg Engine next update mein connect hoga!'),
                     child: Container(
                       width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF1E2536),
-                        borderRadius: const BorderRadius.vertical(
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF1E2536),
+                        borderRadius: BorderRadius.vertical(
                             top: Radius.circular(20)),
                       ),
                       child: const Column(
