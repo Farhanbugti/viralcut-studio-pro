@@ -29,20 +29,25 @@ jobs:
       - name: Create Android project files if missing
         run: flutter create --project-name viralcut_studio_pro --org com.farhanbugti .
 
-      - name: Fix Kotlin and compileSdk versions
+      - name: Upgrade Android Gradle, Kotlin, and SDK
         run: |
+          if [ -f android/gradle/wrapper/gradle-wrapper.properties ]; then
+            sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-all.zip|g' android/gradle/wrapper/gradle-wrapper.properties
+          fi
           if [ -f android/settings.gradle.kts ]; then
-            sed -i 's/id("org.jetbrains.kotlin.android") version "[^"]*"/id("org.jetbrains.kotlin.android") version "1.9.22"/g' android/settings.gradle.kts
+            sed -i 's/id("com.android.application") version "[^"]*"/id("com.android.application") version "8.6.0"/g' android/settings.gradle.kts
+            sed -i 's/id("org.jetbrains.kotlin.android") version "[^"]*"/id("org.jetbrains.kotlin.android") version "1.9.24"/g' android/settings.gradle.kts
           fi
           if [ -f android/settings.gradle ]; then
-            sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.22"/g' android/settings.gradle
+            sed -i 's/id "com.android.application" version "[^"]*"/id "com.android.application" version "8.6.0"/g' android/settings.gradle
+            sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle
           fi
           if [ -f android/app/build.gradle.kts ]; then
-            sed -i 's/compileSdk = .*/compileSdk = 36/g' android/app/build.gradle.kts
+            sed -i 's/compileSdk = .*/compileSdk = 35/g' android/app/build.gradle.kts
           fi
           if [ -f android/app/build.gradle ]; then
-            sed -i 's/compileSdkVersion .*/compileSdkVersion 36/g' android/app/build.gradle
-            sed -i 's/compileSdk .*/compileSdk 36/g' android/app/build.gradle
+            sed -i 's/compileSdkVersion .*/compileSdkVersion 35/g' android/app/build.gradle
+            sed -i 's/compileSdk .*/compileSdk 35/g' android/app/build.gradle
           fi
 
       - name: Get dependencies
